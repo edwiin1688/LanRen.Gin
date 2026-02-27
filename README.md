@@ -1,34 +1,86 @@
-# LanRen.Gin
-LanRen.Gin (Golang)
+# 🚀 LanRen.Gin
+這是一個基於 **Golang Gin** 框架的開發模板 🛠️，旨在為開發者提供一個快速、簡潔且高效的起步環境。
+- LanRen => 懶人
 
-[本地測試](http://127.0.0.1:8888)
+## 🌟 專案特色 (Features)
+根據 Gin 框架的優勢，本模板具備以下特點：
+- **🏎️ 高效能**：基於 Radix tree 路由，記憶體佔用極小，執行效能卓越。
+- **🛡️ 穩定可靠**：完善的錯誤處理（Panic Recovery），確保服務不中斷。
+- **🧩 中間件支持**：輕鬆串接日誌、授權、內容壓縮等擴充功能。
+- **�️ 易於擴充**：預設清晰的目錄結構，適合從小專案快速發展至中大型應用。
+- **🎨 模板渲染**：預設支援 HTML 模板加載，快速開發伺服器端渲染（SSR）應用。
 
-# 對程式碼進行自動測試
+## �🔗 快速連結
+- [🌐 本地測試環境](http://127.0.0.1:8888)
+
+---
+
+## 📁 專案架構 (Project Structure)
+```text
+LanRen.Gin/
+├── main.go           # 程式進入點與路由設定
+├── template/         # HTML 模板檔案目錄
+├── src/              # 主要原始碼存放處
+│   ├── test/         # 單元測試相關程式碼
+│   └── benchmark/    # 效能測試相關程式碼
+└── go.mod            # Go Module 依賴管理
 ```
-go test
 
-or
+---
 
-go test .\src\test
+## 🧪 自動化測試 (Unit Testing)
+對程式碼進行自動化測試，確保功能運作正常 ✅
 
-or
+### 🚀 快捷測試指令
+```bash
+# 一鍵執行專案內「所有」測試 (最推薦，Go 會掃描所有子目錄)
+go test ./... -v
 
-go test .\src\test -v
+# 針對特定目錄測試
+go test ./src/test -v
 ```
-1. 當前目錄或指定目錄中檔名為 _test.go 結尾
-2. 必須 import "testing"
-3. 撰寫形式 func TestXxx(t *testing.T) 的函式
-4. -v 可以看到 t.Error("error") 與 t.Log("log") 的內容
-5. t.Skip()以下是不會執行的
 
-# 效能測試
+### 💡 測試小提示
+- **為什麼 `go test` 顯示 [no test files]？**：Go 預設只測試當前目錄。加上 `./...` 參數可以遞迴測試所有子資料夾。
+- **測試失敗是正常的嗎？**：是的！在 `src/test/basic_test.go` 中，我特別設計了 `TestFail` 與 `TestError` 來演示失敗時的日誌輸出，這有助於確認測試框架運作正常。
+- **`-v` 的作用**：加上此參數後，可以完整看到 `t.Log` 與情緒符號的日誌內容。
+
+### 📝 測試規範
+1. 檔名必須以 `_test.go` 結尾 📄
+2. 必須引入 `import "testing"` 套件 📦
+3. 函式名稱需符合 `func TestXxx(t *testing.T)` 格式 🔍
+4. 調用 `t.Skip()` 後，後續程式碼將不會執行 ⏩
+
+---
+
+## ⚡ 效能測試 (Benchmark)
+評估程式碼執行效率，最佳化系統效能 🚀
+
+### 執行指令
+```bash
+# 執行專案內所有效能測試
+go test -bench . ./...
+
+# 執行指定路徑效能測試並顯示詳細結果
+go test -v -bench . ./src/benchmark
 ```
-go test -bench.
 
-or
+### 💡 注意事項
+1. 函式名稱需符合 `func BenchmarkXxx(b *testing.B)` 格式 ⏱️
+2. **b.N 的秘密**：Go 測試框架會自動增加 `b.N` 的次數，直到獲得穩定的平均執行時間。
+3. **分開撰寫**：目前單元測試與效能測試建議分開檔案存放，以避免執行混淆 ⚠️
 
-go test -v -bench.
-```
-1. 函式必須是 func BenchmarkXxx(b *testing.B)
-2. 目前與 test 寫一起會無法執行(暫時分開寫)
-3. 進入到指定路徑內執行上面指令
+
+---
+
+## 🛠️ 開發工具推薦 (Recommended Tools)
+為了進步實踐「懶人」開發精神，建議安裝以下工具：
+- **[Air](https://github.com/cosmtrek/air)**：支援 Go 的專案實時重載（Live Reload），修改程式碼後自動編譯重跑，省去手動重啟的時間。 ✨
+
+---
+
+## 🔄 多端 Git 同步 (Backup & Sync)
+本專案支援多個遠端倉庫同步備份。
+- **設定腳本**：`./setup_git_sync.ps1` (PowerShell)
+- **同步目標**：同時推送到多個 GitHub 帳號，確保原始碼安全。 🛡️
+
